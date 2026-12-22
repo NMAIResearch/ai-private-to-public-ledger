@@ -4,7 +4,7 @@
 
 Published as *The AI Private-Valuation Marks-vs-Reality Ledger* through v1.1.1 and retitled at v2. The concept DOI is unchanged.
 
-NM AI Research · ORCID 0009-0003-4213-7769 · CC BY 4.0 · concept DOI 10.5281/zenodo.20672581
+NMAI Research · ORCID 0009-0003-4213-7769 · CC BY 4.0 · concept DOI 10.5281/zenodo.20672581
 
 *AI disclosure: the research is the author's; this text was drafted with AI assistance and reviewed by the author. The model, and the conflicts it creates, are named in the Conflict of interest and scope section.*
 
