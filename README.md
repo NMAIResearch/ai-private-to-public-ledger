@@ -37,23 +37,45 @@ Two things matter more than this grade.
 |---|---|
 | `ipo_marks_ledger_v2.md` | the paper |
 | `ipo_marks_data.csv` | the marks, 31 rows, one per observation, with a `verified` column carrying `yes`, `pending` or `superseded` |
-| `ipo_marks_reproduce.py` | regenerates the ledger tables, including the graded checkpoints, from the CSV |
+| `ipo_marks_reproduce.py` | prints the marks, the public verdict and the checkpoint rows from the CSV |
 | `spcx_fetch.py` | re-pulls the price series and short interest, and re-grades clause (b) |
 | `spcx_daily.csv` | SPCX daily bars, 12 Jun to 14 Aug 2026 |
-| `spcx_daily_secondsource.csv` | the same series from an independent provider, for cross-checking |
+| `spcx_daily_secondsource.csv` | the same series from an independent provider, for cross-checking, without 12 Jun |
 | `spcx_short_interest.csv` | bi-monthly settlement short interest, with the filing-derived float and its derivation |
-| `spcx_lockup_schedule.csv` | the release ladder exactly as filed, including the 2027 extended and founder dates |
+| `spcx_lockup_schedule.csv` | the table of share releases from the prospectus, including the 2027 extended and founder dates |
+| `spcx_lockup_capture_protocol_v7.md` | the rule for grading the share releases, dated 17 October 2026; the releases up to 9 October are to be marked as graded after the fact |
 | `skhy_daily.csv` | SK Hynix ADS daily bars from listing |
+| `spcx_flipblock.py` | an older side test, not used for any result here; do not run it with `--fetch`, which replaces `spcx_daily.csv` |
+
+Lines starting with `#` in `spcx_short_interest.csv` and `spcx_lockup_schedule.csv` are notes. Skip them when you load the files.
 
 ## Reproduce
 
 ```
-python3 ipo_marks_reproduce.py   # the ledger and the graded checkpoints
+python3 ipo_marks_reproduce.py   # the marks, the public verdict and the checkpoint rows
 python3 spcx_fetch.py            # re-grade clause (b) from the data on disk
 python3 spcx_fetch.py --pull     # re-fetch prices and short interest first, then grade
 ```
 
-Pure Python 3 standard library. No dependencies, no API keys. Edit the CSV, re-run, the ledger moves.
+On Windows, type `python -X utf8` instead of `python3`.
+
+Work in a copy before you use `--pull`. It replaces `spcx_daily.csv` and `spcx_short_interest.csv`, uses an undocumented Nasdaq address that may stop working, and grades clause (b) only.
+
+Pure Python 3 standard library. No dependencies, no API keys. If you edit `ipo_marks_data.csv` and run the first command again, its five numbered sections change. Its closing lines are fixed text.
+
+## Known faults in v2
+
+The paper, the data and the scripts stay as published until the next version. Please read them with these corrections:
+
+- **The script's closing lines** call 8 December 2026 the next release. Earlier ones are listed in `spcx_lockup_schedule.csv`.
+- **The script's section 5** prints the 6 August release under "GRADED CHECKPOINTS". It has no grade in this version.
+- **Anthropic and OpenAI.** The paper and the script call their values fund marks. They are the values of the last reported funding rounds.
+- **The $175.50 level.** The paper and the data say the underwriters expected the stock to reach it. It is a condition for early release, not a forecast.
+- **The 6 August rise.** The paper and the data give short covering as the cause. That is not shown.
+- **Clause (b).** The paper's section 7 says it was published as a checkpoint before it resolved. v1 did not name it.
+- **SpaceX prices in `ipo_marks_data.csv`.** The low on 12 June was $149.34, not $150. The close on 14 August was 13.0% below the 12 June close, not 12.9%. The $161 for 4 July is approximate, because that day was a Saturday.
+- **CoreWeave.** The $70 billion and $68 billion are approximate market data and do not fit the share prices beside them.
+- **Section 5.1 of the paper** speaks of four later, higher private marks. The data hold three.
 
 ## What not to conclude
 
