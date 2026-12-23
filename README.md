@@ -27,7 +27,7 @@ Two things matter more than this grade.
 
 **v1 specified its prediction badly.** It promised a grade "at the lock-up date". The prospectus sets no such date, but a staged release running to mid-2027. v2 says so and restates the prediction as dated checkpoints.
 
-**The ledger's own lock-up model predicted the wrong direction.** On 6 August up to 911.5 million shares became free to sell, against a float (the shares sold at the IPO) of 638,888,888. The stock rose 6.14%. Short interest stood at 32.5% of the float on 31 July, so short covering may explain the rise. This version does not test that. Short interest as a share of float is now part of the method. One release is not enough to set a threshold, so v2 sets none.
+**The ledger's own lock-up model predicted the wrong direction.** On 6 August up to 911.5 million shares became free to sell, against a float (the shares sold at the IPO) of 638,888,888. The stock rose 6.14%. On 31 July, shares equal to 32.5% of the float had been borrowed and sold, which pays off when the price falls (short interest). Buying them back (short covering) may explain the rise. This version does not test that. Short interest as a share of float is now part of the method. One release is not enough to set a threshold, so v2 sets none.
 
 ## Contents
 
