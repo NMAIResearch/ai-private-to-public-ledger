@@ -13,7 +13,7 @@ The paper is `ipo_marks_ledger_v2.md`. It was published as *The AI Private-Valua
 
 NMAI Research · ORCID 0009-0003-4213-7769 · CC BY 4.0 · concept DOI [10.5281/zenodo.20672581](https://doi.org/10.5281/zenodo.20672581)
 
-*AI disclosure: the research is the author's; this text was drafted with AI assistance and reviewed by the author. The model, and the conflicts it creates, are named in the Conflict of interest and scope section.*
+*AI disclosure: this text was drafted with AI assistance. The author directed the work and approved this version for release. The models, and the conflicts they create, are named in the Conflict of interest and scope section.*
 
 ## The first lock-up result
 
@@ -95,17 +95,18 @@ Other marks rest on weaker sources, among them press reports and market data. Th
 
 ## Conflict of interest and scope
 
-The research design, method, sourcing decisions and analytical judgements are the
-author's. Anthropic Opus 5 assisted with data retrieval, calculation, literature
-search and drafting, so this text was artificially generated and was reviewed by
-the author before publication. The assisting model is not always a neutral party
-to the subject matter, and in this version there are two exposures rather than one.
+The author directed the work and approved this version for release. Anthropic
+Opus 5 assisted with data retrieval, calculation, literature search and drafting,
+and Claude Opus 5.6, also a model of Anthropic, rewrote this README in December
+2026, so this text was artificially generated. The assisting models are not always
+neutral parties to the subject matter, and in this version there are two exposures
+rather than one.
 Anthropic is one of the companies tracked here. This version lists it at its last
 reported funding round and does not score it. Separately, Anthropic is reported to
 take compute capacity from Colossus, an xAI facility, and xAI merged into SpaceX on
 30 January 2026, which is the merger mark this ledger uses as the last private
 valuation before the IPO. On that reporting the issuer graded here supplies the
-assisting model's maker. Both the merger mark and the compute arrangement come from
+assisting models' maker. Both the merger mark and the compute arrangement come from
 press reports, and neither is traced to a filing here.
 
 Guarantee: the SpaceX lock-up terms and share counts and the SK hynix offering are
