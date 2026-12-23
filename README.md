@@ -1,7 +1,5 @@
 # The AI Private-to-Public Ledger, reproduction bundle (v2)
 
-**A pre-registered benchmark for venture marks and liquidity realisation: scoring private AI valuations against primary SEC filings, IPO pricing, and post-listing lock-up mechanics.**
-
 What were AI companies said to be worth in private, and what were they worth when they went public? This is a small dataset with a script that compares the two. It is for readers and researchers who want to check the numbers themselves. Two companies are scored in this version:
 
 | Company | Last private value | Value at IPO | Step |
