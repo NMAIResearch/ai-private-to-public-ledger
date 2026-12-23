@@ -60,7 +60,7 @@ The public float of 638,888,888 shares is derived, and the derivation is shown i
 
 Daily prices and short-interest settlements come from the listing exchange's public historical endpoint. That is better than press and it is not a filing. Every close used in a graded claim was cross-checked against an independent provider and matched to the cent across all 43 shared sessions.
 
-Modelled, estimated or press-reported inputs are identified as such rather than presented as measurements: the fund marks for the still-private companies, the SpaceX retail-allocation split, and the compute-supply arrangement disclosed below.
+Other marks rest on weaker sources, among them press reports and market data. The `source` column shows which. A `yes` in the `verified` column does not mean that a filing was checked. The SpaceX retail-allocation split and the compute-supply arrangement disclosed below are press-reported too.
 
 ## Conflict of interest and scope
 
@@ -69,20 +69,19 @@ author's. Anthropic Opus 5 assisted with data retrieval, calculation, literature
 search and drafting, so this text was artificially generated and was reviewed by
 the author before publication. The assisting model is not always a neutral party
 to the subject matter, and in this version there are two exposures rather than one.
-Anthropic is one of the private companies tracked here and is scored on a fund mark
-alone. Separately, Anthropic is reported to take compute capacity from Colossus, an
-xAI facility, and xAI merged into SpaceX on 30 January 2026, which is the merger
-mark this ledger uses as the last private valuation before the IPO. On that
-reporting the issuer graded here supplies the assisting model's maker. The merger is
-primary-sourced and dated in the data; the compute arrangement is press-reported and
-is not confirmed in a filing, so the second exposure is disclosed at the strength of
-the weaker source rather than asserted.
+Anthropic is one of the companies tracked here. This version lists it at its last
+reported funding round and does not score it. Separately, Anthropic is reported to
+take compute capacity from Colossus, an xAI facility, and xAI merged into SpaceX on
+30 January 2026, which is the merger mark this ledger uses as the last private
+valuation before the IPO. On that reporting the issuer graded here supplies the
+assisting model's maker. Both the merger mark and the compute arrangement come from
+press reports, and neither is traced to a filing here.
 
-Guarantee: every measured claim is traced to the primary document named in the
-Verification note, and ipo_marks_reproduce.py regenerates every table from
-ipo_marks_data.csv. Modelled or estimated inputs are identified as such in the
-Verification note rather than presented as measurements. A reader can check
-this without trusting either party.
+Guarantee: the SpaceX lock-up terms and share counts and the SK hynix offering are
+traced to the filings named in the Verification note, and ipo_marks_reproduce.py
+prints the marks, the public verdict and the checkpoint rows from
+ipo_marks_data.csv. The table of share releases is in spcx_lockup_schedule.csv, and
+no script prints it. A reader can check this without trusting either party.
 
 What the author cannot guarantee: a language model's output can be wrong in
 ways that survive review. In prose the error is locally plausible and
