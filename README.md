@@ -1,8 +1,8 @@
 # The AI Private-to-Public Ledger, reproduction bundle (v2)
 
-What were AI companies said to be worth in private, and what were they worth when they went public? This is a small dataset with a script that compares the two. It is for readers and researchers who want to check the numbers themselves. Two companies are scored in this version:
+What were AI companies said to be worth in private, and what were they worth when they went public? Such a recorded value is called a mark here. This is a small dataset with a script that compares the two. It is for readers and researchers who want to check the numbers themselves. Two companies are scored in this version:
 
-| Company | Last private value | Value at IPO | Step |
+| Company | Last private value | Value at IPO | IPO value ÷ private value |
 |---|---|---|---|
 | CoreWeave | $23 billion | $23 billion | 1.0x |
 | SpaceX | $1,250 billion, as reported at its merger with xAI | $1,770 billion | 1.4x |
@@ -27,7 +27,7 @@ Two things matter more than this grade.
 
 **v1 specified its prediction badly.** It promised a grade "at the lock-up date". The prospectus sets no such date, but a staged release running to mid-2027. v2 says so and restates the prediction as dated checkpoints.
 
-**The ledger's own lock-up model predicted the wrong direction.** On 6 August up to 911.5 million shares became free to sell, against a float of 638,888,888. The stock rose 6.14%. Short interest stood at 32.5% of the float on 31 July, so short covering may explain the rise. This version does not test that. Short interest as a share of float is now part of the method. One release is not enough to set a threshold, so v2 sets none.
+**The ledger's own lock-up model predicted the wrong direction.** On 6 August up to 911.5 million shares became free to sell, against a float (the shares sold at the IPO) of 638,888,888. The stock rose 6.14%. Short interest stood at 32.5% of the float on 31 July, so short covering may explain the rise. This version does not test that. Short interest as a share of float is now part of the method. One release is not enough to set a threshold, so v2 sets none.
 
 ## Contents
 
