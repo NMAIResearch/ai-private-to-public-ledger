@@ -75,6 +75,7 @@ The paper, the data and the scripts stay as published until the next version. Pl
 - **Clause (b).** The paper's section 7 says it was published as a checkpoint before it resolved. v1 did not name it.
 - **SpaceX prices in `ipo_marks_data.csv`.** The low on 12 June was $149.34, not $150. The close on 14 August was 13.0% below the 12 June close, not 12.9%. The $161 for 4 July is approximate, because that day was a Saturday.
 - **CoreWeave.** The $70 billion and $68 billion are approximate market data and do not fit the share prices beside them.
+- **The paper's guarantee.** The paper says that every measured claim is traced to a primary document, that the merger is primary-sourced, and that the script regenerates every table. None of the three holds for the files here. The Guarantee at the end of this page replaces it.
 - **Section 5.1 of the paper** speaks of four later, higher private marks. The data hold three.
 
 ## What not to conclude
