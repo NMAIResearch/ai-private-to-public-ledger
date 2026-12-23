@@ -2,23 +2,34 @@
 
 **A pre-registered benchmark for venture marks and liquidity realisation: scoring private AI valuations against primary SEC filings, IPO pricing, and post-listing lock-up mechanics.**
 
-Published as *The AI Private-Valuation Marks-vs-Reality Ledger* through v1.1.1 and retitled at v2. The concept DOI is unchanged.
+What were AI companies said to be worth in private, and what were they worth when they went public? This is a small dataset with a script that compares the two. It is for readers and researchers who want to check the numbers themselves. Two companies are scored in this version:
 
-NMAI Research · ORCID 0009-0003-4213-7769 · CC BY 4.0 · concept DOI 10.5281/zenodo.20672581
+| Company | Last private value | Value at IPO | Step |
+|---|---|---|---|
+| CoreWeave | $23 billion | $23 billion | 1.0x |
+| SpaceX | $1,250 billion, as reported at its merger with xAI | $1,770 billion | 1.4x |
+
+**This version stops at 14 August 2026.** It grades no SpaceX share release from 6 August on. The rule for grading them is in `spcx_lockup_capture_protocol_v7.md`. Anthropic has since gone public: see the [Anthropic IPO Addendum](https://doi.org/10.5281/zenodo.25272960).
+
+The paper is `ipo_marks_ledger_v2.md`. It was published as *The AI Private-Valuation Marks-vs-Reality Ledger* through v1.1.1 and retitled at v2. The concept DOI is unchanged.
+
+NMAI Research · ORCID 0009-0003-4213-7769 · CC BY 4.0 · concept DOI [10.5281/zenodo.20672581](https://doi.org/10.5281/zenodo.20672581)
 
 *AI disclosure: the research is the author's; this text was drafted with AI assistance and reviewed by the author. The model, and the conflicts it creates, are named in the Conflict of interest and scope section.*
 
-The paper is `ipo_marks_ledger_v2.md`. This file is the bundle's front door: what is in it, how to re-run it, and what not to conclude from it.
+## The first lock-up result
 
-## Headline
+After an IPO, the earlier owners usually have to wait before they may sell their shares. This wait is called a lock-up. SpaceX's prospectus ends it in steps.
 
-The first SpaceX lock-up checkpoint has resolved and it failed. Clause (b) of the prospectus lock-up required a close at or above **$175.50**, being 30% above the $135 offer, on five of the ten trading days ending on the first earnings release date. **None of the ten qualifying closes reached it.** The best was $125.33, about 29% short, and the result is identical at every candidate window end, so the grade does not turn on a contested date. The level was written by the underwriters, in a binding term, as one they expected the stock to clear inside two months of listing.
+One step, clause (b), would have released up to 455.8 million more shares early. SpaceX's shares (SPCX) had to close at or above **$175.50**, 30% above the $135 offer, on at least five of the ten trading days ending on the first earnings release date. **None of the ten closes reached it.** The best was $125.33, about 29% short. The result is the same for all three possible end dates, 4, 5 and 6 August.
 
-Two things follow that matter more than the grade.
+Clause (b) became a checkpoint only in v2, after its result was known. It tests a price condition in the prospectus, not a call this ledger made beforehand.
 
-**v1 specified the prediction defectively.** It promised grading "at the lock-up date" and the governing prospectus sets no such date, but a staged release running to mid-2027. That is a defect in specification, not a wrong figure, and v2 says so and restates the prediction as dated checkpoints.
+Two things matter more than this grade.
 
-**The ledger's own lock-up model predicted the wrong sign.** On 6 August up to 911.5 million shares were released, more than doubling the float, and the stock rose 6.14%. Short interest stood at 32.5% of the 638,888,888-share float, so the marginal buyer was a covering short rather than a passive allocator absorbing supply. Short interest as a share of float is now part of the method. A single observation is not enough to calibrate where positioning stops dominating and supply starts, and v2 declines to fit a threshold to it.
+**v1 specified its prediction badly.** It promised a grade "at the lock-up date". The prospectus sets no such date, but a staged release running to mid-2027. v2 says so and restates the prediction as dated checkpoints.
+
+**The ledger's own lock-up model predicted the wrong direction.** On 6 August up to 911.5 million shares became free to sell, against a float of 638,888,888. The stock rose 6.14%. Short interest stood at 32.5% of the float on 31 July, so short covering may explain the rise. This version does not test that. Short interest as a share of float is now part of the method. One release is not enough to set a threshold, so v2 sets none.
 
 ## Contents
 
@@ -47,7 +58,6 @@ Pure Python 3 standard library. No dependencies, no API keys. Edit the CSV, re-r
 ## What not to conclude
 
 - **A lock-up release is permission to sell, not selling.** Every share figure in the schedule is a ceiling on eligibility. Nothing here says a share was sold.
-- **The 6 August rise is a positioning event, not a re-rating.** The capital expenditure against revenue disclosed on 4 August is unchanged by it.
 - **SK Hynix is not a private-mark test.** The company was already listed in Korea, so its US listing scores issue pricing only. It is absent from the public-verdict table by design.
 - **This ledger issues no verdict on whether anything is overvalued.** A valuation is a claim about the future. The instrument scores marks against later prices and stops there.
 - **One figure is single-sourced**, the 12 June day-1 low used to correct v1, and it is labelled as such in the paper.
