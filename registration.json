@@ -1,0 +1,23 @@
+{
+ "schema": "ledger-registration-1",
+ "protocol_sha256": "6321f4693bc619560462ae9eb75bdeb440974e98de0ecbae3a8b26cbe0c850b6",
+ "selections_record_sha256": "2bb51bcd455c076cffc1004fa031fb46a74bf16f43c5f0bf0ca7cba85d45adca",
+ "template_sha256": "5ef41810ed90166f44f65a9fa2e9c3913c3d1075ff401701f52109702ede471d",
+ "selections": {
+  "Reference close, fall and recovery, as one bundle (D2 to D4)": "bundle R",
+  "The third price source (D6)": "Yahoo Finance, for disputes only",
+  "Checkpoints already passed (D9)": "graded, with a label",
+  "The roster (D10)": "the ladder",
+  "Registration (D11)": "public registration",
+  "Extraction and grading (4.5)": "new code"
+ },
+ "receipt": {
+  "repository": "NMAIResearch/ai-private-to-public-ledger",
+  "commit": "22baa2b212dd650f5f4742b32928c909ee0797c3",
+  "file": "spcx_lockup_capture_protocol_v7.md",
+  "push_time_utc": "2026-10-17T17:48:36Z"
+ },
+ "approval_time_utc": "2026-10-17T17:45:32.836Z",
+ "roster_sha256": "a6f4404adce13f134d1a0c4fdafe006f4b5f372b22c96178208ee16c2d25b313",
+ "calendar_sha256": "6f207c70763d9cd82153d7ba83c7ad0283eacebdcaecb7d43ae1d77e51ceeb11"
+}

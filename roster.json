@@ -1,0 +1,255 @@
+{
+ "schema": "ledger-roster-1",
+ "source_ladder_sha256": "8035e9211fa72d02a3827090b80c9c8c60b859da150e21152fb0ca08c34678a3",
+ "source_session_record_sha256": "6f207c70763d9cd82153d7ba83c7ad0283eacebdcaecb7d43ae1d77e51ceeb11",
+ "falsifier_cutoff": "2027-06-12",
+ "first_release_date": "2026-08-06",
+ "entries": [
+  {
+   "id": "clause-a",
+   "name": "clause (a), 20%, 2nd trading day after the 4 August results",
+   "date_kind": "fixed",
+   "tranches": [
+    {
+     "ladder_date": "2026-08-06",
+     "ladder_text": "clause (a): 20%, 2nd trading day after First Earnings Release Date (4 Aug)",
+     "ceiling_shares": 911500000
+    }
+   ],
+   "release_date": "2026-08-06",
+   "in_v2_table": false,
+   "roster_decision": "included"
+  },
+  {
+   "id": "clause-c-70",
+   "name": "clause (c), 7%, 70th day",
+   "date_kind": "fixed",
+   "tranches": [
+    {
+     "ladder_date": "2026-08-20",
+     "ladder_text": "clause (c): 7% (70th day)",
+     "ceiling_shares": 319000000
+    }
+   ],
+   "release_date": "2026-08-20",
+   "in_v2_table": true,
+   "roster_decision": "included"
+  },
+  {
+   "id": "clause-c-90",
+   "name": "clause (c), 7%, 90th day",
+   "date_kind": "fixed",
+   "tranches": [
+    {
+     "ladder_date": "2026-09-09",
+     "ladder_text": "clause (c): 7% (90th day)",
+     "ceiling_shares": 319000000
+    }
+   ],
+   "release_date": "2026-09-09",
+   "in_v2_table": true,
+   "roster_decision": "included"
+  },
+  {
+   "id": "rule144-91",
+   "name": "Rule 144 affiliate catch-up, 91st day",
+   "date_kind": "fixed",
+   "tranches": [
+    {
+     "ladder_date": "2026-09-10",
+     "ladder_text": "affiliate catch-up (91st day)",
+     "ceiling_shares": 59100000
+    }
+   ],
+   "release_date": "2026-09-10",
+   "in_v2_table": true,
+   "roster_decision": "included"
+  },
+  {
+   "id": "clause-c-105",
+   "name": "clause (c), 7%, 105th day",
+   "date_kind": "fixed",
+   "tranches": [
+    {
+     "ladder_date": "2026-09-24",
+     "ladder_text": "clause (c): 7% (105th day)",
+     "ceiling_shares": 328400000
+    }
+   ],
+   "release_date": "2026-09-24",
+   "in_v2_table": true,
+   "roster_decision": "included"
+  },
+  {
+   "id": "clause-c-120",
+   "name": "clause (c), 7%, 120th day",
+   "date_kind": "fixed",
+   "tranches": [
+    {
+     "ladder_date": "2026-10-09",
+     "ladder_text": "clause (c): 7% (120th day)",
+     "ceiling_shares": 328400000
+    }
+   ],
+   "release_date": "2026-10-09",
+   "in_v2_table": true,
+   "roster_decision": "included"
+  },
+  {
+   "id": "clause-c-135",
+   "name": "clause (c), 7%, 135th day",
+   "date_kind": "fixed",
+   "tranches": [
+    {
+     "ladder_date": "2026-10-24",
+     "ladder_text": "clause (c): 7% (135th day)",
+     "ceiling_shares": 328400000
+    }
+   ],
+   "release_date": "2026-10-24",
+   "in_v2_table": true,
+   "roster_decision": "included"
+  },
+  {
+   "id": "clause-d",
+   "name": "clause (d), 28%, after the Q3 2026 results",
+   "date_kind": "results_linked",
+   "tranches": [
+    {
+     "ladder_date": "2026-11-XX",
+     "ladder_text": "clause (d): 28%, 2nd trading day after Q3 2026 results",
+     "ceiling_shares": 1300000000
+    }
+   ],
+   "release_date": null,
+   "in_v2_table": true,
+   "results_quarter": "Q3 2026",
+   "roster_decision": "included once dated, if on or before 2027-06-12"
+  },
+  {
+   "id": "clause-e-180",
+   "name": "clause (e), 180th day, remainder (up to 797.6M)",
+   "date_kind": "fixed",
+   "tranches": [
+    {
+     "ladder_date": "2026-12-08",
+     "ladder_text": "clause (e): remainder (180th day)",
+     "ceiling_shares": 797600000
+    }
+   ],
+   "release_date": "2026-12-08",
+   "in_v2_table": true,
+   "roster_decision": "included"
+  },
+  {
+   "id": "extended-a",
+   "name": "extended (a), 20%, after the Q4 2026 results",
+   "date_kind": "results_linked",
+   "tranches": [
+    {
+     "ladder_date": "2027-02-XX",
+     "ladder_text": "extended: 20% after Q4 2026 results",
+     "ceiling_shares": 351900000
+    }
+   ],
+   "release_date": null,
+   "in_v2_table": false,
+   "results_quarter": "Q4 2026",
+   "roster_decision": "included once dated, if on or before 2027-06-12"
+  },
+  {
+   "id": "extended-b-280",
+   "name": "extended (b), 10%, 280th day",
+   "date_kind": "fixed",
+   "tranches": [
+    {
+     "ladder_date": "2027-03-18",
+     "ladder_text": "extended: 10% (280th day)",
+     "ceiling_shares": 176000000
+    }
+   ],
+   "release_date": "2027-03-18",
+   "in_v2_table": true,
+   "roster_decision": "included"
+  },
+  {
+   "id": "extended-c",
+   "name": "extended (c), 20%, after the Q1 2027 results",
+   "date_kind": "results_linked",
+   "tranches": [
+    {
+     "ladder_date": "2027-05-XX",
+     "ladder_text": "extended: 20% after Q1 2027 results",
+     "ceiling_shares": 351900000
+    }
+   ],
+   "release_date": null,
+   "in_v2_table": false,
+   "results_quarter": "Q1 2027",
+   "roster_decision": "included once dated, if on or before 2027-06-12"
+  },
+  {
+   "id": "extended-d-340",
+   "name": "extended (d), 10%, 340th day",
+   "date_kind": "fixed",
+   "tranches": [
+    {
+     "ladder_date": "2027-05-17",
+     "ladder_text": "extended: 10% (340th day)",
+     "ceiling_shares": 176000000
+    }
+   ],
+   "release_date": "2027-05-17",
+   "in_v2_table": true,
+   "roster_decision": "included"
+  },
+  {
+   "id": "extended-e-366-founder",
+   "name": "extended (e), 20%, and the founder block, 366th day",
+   "date_kind": "fixed",
+   "tranches": [
+    {
+     "ladder_date": "2027-06-12",
+     "ladder_text": "extended: 20% (366th day)",
+     "ceiling_shares": 351900000
+    },
+    {
+     "ladder_date": "2027-06-12",
+     "ladder_text": "FOUNDER: all Musk shares (366th day)",
+     "ceiling_shares": 6400000000
+    }
+   ],
+   "release_date": "2027-06-12",
+   "in_v2_table": true,
+   "roster_decision": "included"
+  },
+  {
+   "id": "extended-f",
+   "name": "extended (f), remainder, after the Q2 2027 results",
+   "date_kind": "results_linked",
+   "tranches": [
+    {
+     "ladder_date": "2027-08-XX",
+     "ladder_text": "extended: remainder after Q2 2027 results",
+     "ceiling_shares": 351900000
+    }
+   ],
+   "release_date": null,
+   "in_v2_table": false,
+   "results_quarter": "Q2 2027",
+   "roster_decision": "reported separately"
+  }
+ ],
+ "not_checkpoints": [
+  {
+   "ladder_date": "2026-06-12",
+   "ladder_text": "IPO float",
+   "reason": "not a release; before 6 August 2026 (D10)"
+  },
+  {
+   "ladder_date": "2026-08-06",
+   "ladder_text": "clause (b): +10% Additional Release Shares",
+   "reason": "released nothing, so not a checkpoint (D10); the filed ceiling is 455.8 million and the ladder's 0 is the outcome (protocol, section 1)"
+  }
+ ]
+}

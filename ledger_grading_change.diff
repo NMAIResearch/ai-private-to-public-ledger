@@ -1,0 +1,82 @@
+--- accepted-2026-11-03/ledger_grading.py
++++ changed-2026-12-24/ledger_grading.py
+@@ -20,6 +20,7 @@
+ PRICE_SOURCES = ('exchange', 'second', 'third')
+ SOURCES = (*PRICE_SOURCES, 'short_interest', 'results_release', 'finra_calendar', 'notice')
+ OUTCOMES = ('no fall', 'fall, recovered', 'fall, not recovered')
++FINER = 'finer than a cent, not compared'
+ EXCEPTION_LISTS = ('results_releases', 'halts', 'corporate_actions', 'market_closures',
+                    'calendar_changes', 'discretionary_releases')
+ SELECTIONS = {
+@@ -151,6 +152,14 @@
+     return str(int(whole)) + '.' + decimals.ljust(2, '0')
+ 
+ 
++def finer_than_a_cent(value):
++    """The published figure of a plain price with more than two decimals, unrounded, or None for any other value."""
++    text = value.strip().removeprefix('$') if isinstance(value, str) else ''
++    if re.fullmatch(r'(?:\d+|\d{1,3}(?:,\d{3})+)\.\d{3,}', text) is None:
++        return None
++    return text.replace(',', '')
++
++
+ def exact_text(value):
+     value = Fraction(value)
+     denominator = value.denominator
+@@ -652,7 +661,7 @@
+         calendar.fixed_s0(item['date'])
+     for item in exceptions.get('results_releases', []):
+         utc_time(item['released_at_utc'])
+-    sources, all_rows, dropped = {}, {}, []
++    sources, all_rows, dropped, finer = {}, {}, [], []
+     for source in PRICE_SOURCES:
+         if source not in good:
+             sources[source] = None
+@@ -676,7 +685,11 @@
+             if calendar.scheduled_close(day) > utc_time(item['requested_at_utc']):
+                 dropped.append({'source': source, 'date': day, 'reason': 'scheduled close after the request'})
+                 continue
+-            normalized = price(published, source, day)
++            normalized = finer_than_a_cent(published)
++            if normalized is not None:
++                finer.append({'source': source, 'date': day})
++            else:
++                normalized = price(published, source, day)
+             if normalized is None:
+                 dropped.append({'source': source, 'date': day, 'reason': 'no published value'})
+                 continue
+@@ -700,6 +713,8 @@
+              'as_of_session': calendar.as_of(capture_time), 'sources': sources,
+              'not_reachable': not_reachable, 'closes': [all_rows[d] for d in sorted(all_rows)],
+              'dropped': dropped, 'short_interest': short_interest, 'short_interest_error': short_interest_error}
++    if finer:
++        table['finer_than_a_cent'] = finer
+     check_disclosure(table)
+     return table, calendar, exceptions
+ 
+@@ -733,11 +748,14 @@
+     indexed = {r['session']: r for r in table['closes']}
+     factors = factors_for(window, exceptions.get('corporate_actions', []))
+     halts = {i['session'] for i in exceptions.get('halts', [])}
++    finer = {(i['date'], i['source']) for i in table.get('finer_than_a_cent', [])}
+     result, core = [], []
+     for offset, day, factor in zip(range(-1, 12), window, factors):
+         values = {source: indexed.get(day, {}).get(source) for source in PRICE_SOURCES}
+-        core.append({**values, 'factor': factor, 'halted': day in halts})
+-        decision = adjudicate(**values)
++        marked = [source for source in PRICE_SOURCES if (day, source) in finer]
++        require(offset == 0 or not marked, ' and '.join(marked) + ' close finer than a cent on a compared day ' + day)
++        core.append({**(dict.fromkeys(PRICE_SOURCES) if marked else values), 'factor': factor, 'halted': day in halts})
++        decision = {'agreement': FINER, 'candidates': []} if marked else adjudicate(**values)
+         if day in halts:
+             decision = {'agreement': 'missing', 'candidates': []}
+         flags = []
+@@ -776,7 +794,7 @@
+                              'values': r['adjusted'] if r['adjusted'] is not None else r['candidates']} for r in decisive],
+         'single_source_closes': singles,
+         'non_decisive_exceptions': [{'offset': r['offset'], 'date': r['date'], 'agreement': r['agreement']}
+-                                   for r in sessions if r['offset'] not in result['decisive_offsets'] and r['agreement'] in ('missing', 'disputed')],
++                                   for r in sessions if r['offset'] not in result['decisive_offsets'] and r['agreement'] in ('missing', 'disputed', FINER)],
+         'overlaps': checkpoint['overlaps'], 'overlaps_undated': checkpoint['overlaps_undated'],
+         'discretionary_releases': exceptions.get('discretionary_releases', []),
+         'short_interest': {**short_context(table['short_interest'], checkpoint['s0'], checkpoint['tranches']),
